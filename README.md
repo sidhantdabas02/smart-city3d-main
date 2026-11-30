@@ -168,8 +168,8 @@ Docker is the recommended way to run the complete backend stack.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ronnnitk/smart-city-3d.git
-cd smart-city-3d
+git clone https://github.com/sidhantdabas02/smart-city3d-main
+cd smart-city3d-main
 ```
 
 ### 2. Create the Docker environment file
