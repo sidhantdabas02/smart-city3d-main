@@ -1,0 +1,75 @@
+# Smart City Analytics - local development stack.
+#
+# Values come from the .env file next to this file (gitignored). Copy
+# .env.example to .env and fill it in before running.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: smartcity-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smart_city}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      # No default: refuse to start rather than run with a guessable password.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      # Named volume => data survives `docker compose down` and rebuilds.
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      # Bound to loopback only, so the database is reachable from this machine
+      # for psql/DBeaver but is not exposed to the network. Host port 5433
+      # avoids clashing with a PostgreSQL already running locally on 5432.
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-smart_city}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+    container_name: smartcity-backend
+    restart: unless-stopped
+    environment:
+      # Host is the compose service name `db`, not localhost: inside the
+      # container, localhost is the container itself. Docker's internal DNS
+      # resolves `db` to the database container's IP.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-smart_city}
+      # app/core/security.py raises at import if this is unset, so the API
+      # would not start at all without it. No default: a guessable signing
+      # key would let anyone forge a valid token.
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+    volumes:
+      # Trained .joblib artifacts are build output, not source: .dockerignore
+      # keeps them out of the image, and this mount supplies them at runtime
+      # so /ml inference works. Read-only because the container only loads
+      # models; training stays a separate offline task
+      # (python -m scripts.train_models).
+      - ./backend/ml_models:/app/ml_models:ro
+    depends_on:
+      db:
+        # Waits for the healthcheck to pass, not merely for the container to
+        # exist, so migrations never race an unready database.
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    # Apply migrations, then serve. If the migration fails the container exits
+    # instead of serving against a stale schema.
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      # python, not curl: the slim base image has no curl installed.
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+volumes:
+  postgres_data:
