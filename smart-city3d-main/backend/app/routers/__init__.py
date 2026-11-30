@@ -1,9 +1,0 @@
-from .building import router as building_router
-from .energy_reading import router as energy_reading_router
-from .traffic_reading import router as traffic_reading_router
-from .air_quality import router as air_quality_router
-from .alert import router as alert_router
-from .prediction import router as prediction_router
-from .analytics import router as analytics_router
-from .ml import router as ml_router
-from .auth import router as auth_router
