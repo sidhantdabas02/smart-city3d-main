@@ -1,232 +1,70 @@
-# Smart City Analytics Platform
-## Production Upgrade Roadmap
+# Smart City 3D — Development Roadmap
 
----
+**Baseline:** 1 December 2026. Completion below refers to the tested enriched local implementation unless explicitly stated otherwise. The merged GitHub version still requires regression testing.
 
-# Current Status
+## Phase 1 — Foundation and database
 
-## Phase 0 — Project Foundation ✅
+- [x] Modular React/TypeScript frontend and FastAPI backend.
+- [x] PostgreSQL, SQLAlchemy, Pydantic and Alembic integration.
+- [x] Local Docker Compose deployment and REST API foundation.
+- [x] Backend authentication interfaces; full production security audit remains pending.
 
-- [x] Created production-upgrade branch
-- [x] Restructured project
-- [x] Frontend folder
-- [x] Backend folder
-- [x] Virtual Environment
-- [x] GitHub branch pushed
+## Phase 2 — Data integration and simulation
 
----
+- [x] Import 491 Faridabad building locations from OpenStreetMap.
+- [x] Organize nine building categories.
+- [x] Generate 30 days of hourly simulated energy, traffic and AQI telemetry (1,060,560 observations in total).
+- [x] Generate 220 alerts.
+- [x] Fill missing building dimensions using category-based assumptions, preserving valid original values.
+- [x] Add provenance flags and display estimated dimensions explicitly.
 
-## Phase 1 — Backend Foundation ✅
+## Phase 3 — Visualization and analytics
 
-- [x] FastAPI installed
-- [x] Backend running
-- [x] PostgreSQL installed
-- [x] pgAdmin configured
-- [x] smart_city database created
-- [x] SQLAlchemy installed
-- [x] python-dotenv installed
-- [x] Database connection configured
-- [x] Project structure improved
+- [x] Interactive 3D city view and building selection.
+- [x] Energy, traffic and air-quality dashboards and trends.
+- [x] Area-normalized energy intensity and building/category comparisons.
+- [x] Congestion distribution, cross-domain analytics and alert summary.
+- [x] Energy anomaly detection and simulation disclosure.
 
-Current Structure
+## Phase 4 — Machine learning
 
-backend/
-app/
-models/
-schemas/
-routers/
-services/
+- [x] Train energy and traffic gradient-boosting regressors and AQI Ridge regressor.
+- [x] Evaluate on held-out simulated observations and retain metadata.
+- [x] Store three trained joblib artifacts for inference.
+- [x] Verify six-hour forecasts across nine building categories and energy horizon options.
+- [ ] Validate against independent real-world sensor data and assess uncertainty calibration.
 
----
+## Phase 5 — Local verification and repository integration
 
-## Phase 2 — Documentation ✅
+- [x] Pass 37 local city import validation checks.
+- [x] Complete frontend production build.
+- [x] Verify healthy local containers and enriched migration head.
+- [x] Create private backup and perform sample restore verification.
+- [x] Resolve merge conflicts and publish merge to main (commit `2f8c718`).
+- [ ] Recheck the merged source, model/metadata pairing, migration chain and frontend build.
+- [ ] Confirm existing database volume and configuration paths after folder reorganization.
 
-docs/
+## Phase 6 — Reproducibility and documentation
 
-- [x] SRS.md
-- [x] database_design.md
+- [x] Prepare updated README, project state and supporting documentation.
+- [ ] Publish documentation updates.
+- [ ] Provide a sanitized reference dataset or repeatable import and enrichment scripts.
+- [ ] Adapt the local launcher to portable repository paths.
+- [ ] Verify installation on a clean computer without the original database.
+- [ ] Review tracked files and repository history for credentials and other private content.
 
-Completed
+## Phase 7 — Future enhancements
 
-- [x] Software Requirement Specification
-- [x] Database Design
-- [x] Initial ER Diagram (paper)
+Potential work, not implemented or certified by the current baseline:
 
----
+- Live IoT telemetry ingestion, streaming and monitoring.
+- Independent real-world model evaluation and drift monitoring.
+- Stronger authentication, access control, automated testing and CI/CD.
+- Controlled cloud deployment with TLS, logging, monitoring and backup policies.
+- Mobile access and operational recommendation workflows.
 
-# Next Phase
+## Release acceptance
 
-## Phase 3 — Database Layer
+A reproducible demonstration release requires a clean installation, compatible model artifacts, documented database initialization, successful backend validation and frontend build, and a public-repository security review. Operational smart-city deployment requires additional real-world evidence and security hardening.
 
-Status: NOT STARTED
-
-Tasks
-
-- [ ] Configure Alembic
-- [ ] Configure env.py
-- [ ] Connect Base metadata
-- [ ] Create first migration
-- [ ] Apply migration
-- [ ] Verify PostgreSQL tables
-
----
-
-## Phase 4 — SQLAlchemy Models
-
-Status: NOT STARTED
-
-Models
-
-- [ ] Building
-- [ ] EnergyReading
-- [ ] TrafficReading
-- [ ] AirQuality
-- [ ] Alert
-- [ ] Prediction
-
----
-
-## Phase 5 — Pydantic Schemas
-
-Status: NOT STARTED
-
-- [ ] BuildingSchema
-- [ ] EnergySchema
-- [ ] TrafficSchema
-- [ ] AQISchema
-- [ ] AlertSchema
-- [ ] PredictionSchema
-
----
-
-## Phase 6 — API Development
-
-Status: NOT STARTED
-
-Building APIs
-
-- [ ] Create
-- [ ] Read
-- [ ] Update
-- [ ] Delete
-
-Energy APIs
-
-Traffic APIs
-
-AQI APIs
-
-Alert APIs
-
-Prediction APIs
-
----
-
-## Phase 7 — Dataset
-
-Status: NOT STARTED
-
-- [ ] Find datasets
-- [ ] Clean datasets
-- [ ] Import into PostgreSQL
-- [ ] Seed database
-
----
-
-## Phase 8 — Analytics
-
-Status: NOT STARTED
-
-- [ ] Energy Dashboard
-- [ ] Traffic Dashboard
-- [ ] AQI Dashboard
-- [ ] KPI Cards
-- [ ] Charts
-- [ ] Filters
-
----
-
-## Phase 9 — Machine Learning
-
-Status: NOT STARTED
-
-- [ ] Energy Forecasting
-- [ ] Traffic Forecasting
-- [ ] AQI Prediction
-- [ ] Anomaly Detection
-
----
-
-## Phase 10 — Authentication
-
-Status: NOT STARTED
-
-- [ ] JWT
-- [ ] Login
-- [ ] Register
-- [ ] Role Based Access
-
----
-
-## Phase 11 — Production
-
-Status: NOT STARTED
-
-- [ ] Docker
-- [ ] Docker Compose
-- [ ] Nginx
-- [ ] Logging
-- [ ] CI/CD
-- [ ] Testing
-- [ ] Deployment
-
----
-
-# Tech Stack
-
-Frontend
-
-- React
-- TypeScript
-- TailwindCSS
-- Three.js
-
-Backend
-
-- FastAPI
-- SQLAlchemy
-- Alembic
-- PostgreSQL
-
-Analytics
-
-- Pandas
-- NumPy
-- Plotly
-
-ML
-
-- Scikit-Learn
-- XGBoost
-
-Deployment
-
-- Docker
-- Render / Railway
-- GitHub Actions
-
----
-
-# Resume Goal
-
-Production-grade Smart City Analytics Platform featuring
-
-- 3D Visualization
-- REST APIs
-- PostgreSQL
-- SQLAlchemy
-- Alembic
-- Authentication
-- Analytics Dashboard
-- Machine Learning
-- Docker Deployment
+See [README](../README.md) and [project state](../PROJECT_STATE.md) for setup and the reference metrics.
