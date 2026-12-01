@@ -31,7 +31,7 @@ ALLOWED_TYPES = {
     "commercial", "residential", "transport", "other",
 }
 # Must match frontend/src/config/analytics.ts
-RANGE = {"start_time": "2026-07-16T13:00:00", "end_time": "2026-08-15T13:00:00"}
+RANGE = {"start_time": "2026-11-01T09:00:00", "end_time": "2026-12-01T09:00:00"}
 FARIDABAD = (28.20, 28.65, 77.15, 77.55)
 
 results: List[Tuple[bool, str, str]] = []
@@ -110,9 +110,9 @@ def validate_database(db) -> Dict[str, Any]:
     area_known = db.scalar(
         select(func.count()).select_from(Building).where(Building.area.is_not(None))
     )
-    check(floors_known == 23, "Exactly the 23 real OSM floor values kept",
+    check(floors_known == 491, "All 491 buildings have floor counts",
           f"{floors_known} non-null floors, {total - floors_known} left NULL")
-    check(area_known == 136, "Exactly the 136 real footprint areas kept",
+    check(area_known == 491, "All 491 buildings have footprint areas",
           f"{area_known} non-null areas, {total - area_known} left NULL")
 
     # No curated footprint should be zone-sized; a land-use polygon would be.
@@ -159,7 +159,7 @@ def validate_api(base: str, db_facts: Dict[str, Any]) -> None:
     try:
         buildings = api_get(base, "/buildings", {"limit": 500})
     except (urllib.error.URLError, TimeoutError) as exc:
-        check(False, "API reachable", f"{exc} — is the backend running on {base}?")
+        check(False, "API reachable", f"{exc} â€” is the backend running on {base}?")
         return
     check(True, "API reachable", base)
 
@@ -168,9 +168,19 @@ def validate_api(base: str, db_facts: Dict[str, Any]) -> None:
 
     null_floors = sum(1 for b in buildings if b["floors"] is None)
     null_area = sum(1 for b in buildings if b["area"] is None)
-    check(null_floors == 468 and null_area == 355,
-          "Unknown floors/area survive serialisation as null, not 0",
+    check(null_floors == 0 and null_area == 0,
+          "All building dimensions survive serialisation",
           f"floors null={null_floors}, area null={null_area}")
+    estimated_areas = sum(1 for b in buildings if b.get("area_is_estimated") is True)
+    estimated_floors = sum(1 for b in buildings if b.get("floors_are_estimated") is True)
+    original_areas = sum(1 for b in buildings if b.get("area_is_estimated") is False)
+    original_floors = sum(1 for b in buildings if b.get("floors_are_estimated") is False)
+
+    check(estimated_areas == 355, "Estimated footprint flags preserved", f"{estimated_areas} estimated areas")
+    check(estimated_floors == 468, "Estimated floor flags preserved", f"{estimated_floors} estimated floors")
+    check(original_areas == 136, "Original OSM footprint flags preserved", f"{original_areas} original areas")
+    check(original_floors == 23, "Original OSM floor flags preserved", f"{original_floors} original floor counts")
+
     zero_floors = sum(1 for b in buildings if b["floors"] == 0 or b["area"] == 0)
     check(zero_floors == 0, "No field was coerced to zero", f"{zero_floors} zero values")
 
@@ -201,8 +211,8 @@ def validate_api(base: str, db_facts: Dict[str, Any]) -> None:
 
     unknown = [r for r in by_building if r["intensity_w_per_m2"] is None]
     zeros = [r for r in by_building if r["intensity_w_per_m2"] == 0]
-    check(len(unknown) == 355 and not zeros,
-          "Unknown-area buildings report intensity null, never 0",
+    check(len(unknown) == 0 and not zeros,
+          "All buildings report nonzero energy intensity",
           f"{len(unknown)} unknown, {len(by_building) - len(unknown)} computed, "
           f"{len(zeros)} zeros")
 
@@ -300,3 +310,4 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

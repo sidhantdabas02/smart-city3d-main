@@ -1,0 +1,10 @@
+
+# Private backups
+*.zip
+*.dump
+*.bak
+*.bak.*
+.env
+.env.*
+!.env.example
+

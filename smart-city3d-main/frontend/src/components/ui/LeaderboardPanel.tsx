@@ -61,7 +61,7 @@ export default function LeaderboardPanel({
         {/* Stated explicitly: intensity is per-m2, so the top row is the most
             intensive building, not necessarily the largest total consumer. */}
         <p className="text-[10px] text-slate-500 leading-relaxed">
-          Top {TOP_N} by consumption per m² (W/m²). Normalised for floor area,
+          Top {TOP_N} by consumption per m² (W/m²). Normalised using original or estimated footprint areas,
           so this is not a ranking of total consumption.
         </p>
       </div>
@@ -123,8 +123,7 @@ export default function LeaderboardPanel({
               Without it, "top 10" reads as top 10 of 491 rather than of the
               136 buildings that have a footprint to normalise by. */}
           <p className="text-[10px] text-slate-500">
-            Ranked across {rankable} of {total} buildings — the rest have no
-            OpenStreetMap footprint, so their intensity is unknown.
+            Ranked across {rankable} of {total} buildings. Rankings use simulated energy readings and original or estimated building areas.
           </p>
         </>
       )}

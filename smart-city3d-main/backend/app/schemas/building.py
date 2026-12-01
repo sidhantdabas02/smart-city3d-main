@@ -39,6 +39,8 @@ class BuildingUpdate(BaseModel):
 
 
 class BuildingResponse(BuildingBase, ORMBase):
+    area_is_estimated: bool
+    floors_are_estimated: bool
     id: int
     osm_id: Optional[int] = None
     osm_type: Optional[str] = None

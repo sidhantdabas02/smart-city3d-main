@@ -1,4 +1,4 @@
-from sqlalchemy import BigInteger, Column, Float, Integer, String
+from sqlalchemy import BigInteger, Boolean, Column, Float, Integer, String
 from app.database import Base
 from sqlalchemy.orm import relationship
 
@@ -32,6 +32,8 @@ class Building(Base):
     floors = Column(Integer, nullable=True)
     # Geometry-derived footprint in m2 (136 records), else NULL. Never estimated.
     area = Column(Float, nullable=True)
+    area_is_estimated = Column(Boolean, nullable=False, default=False)
+    floors_are_estimated = Column(Boolean, nullable=False, default=False)
 
     # Real WGS84 coordinates, so the 3D scene can place buildings
     # geographically instead of on an arbitrary index grid.

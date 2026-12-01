@@ -45,7 +45,7 @@ export default function Header({ rangeLabel, buildingCount }: HeaderProps) {
             <span className="text-slate-400">{buildingCount} buildings</span>
           )}
           <span className="px-2 py-1 rounded bg-slate-700/60 text-slate-300 text-xs">
-            Data: Historical
+            Data: Simulated
           </span>
           {rangeLabel && (
             <span className="text-xs text-slate-500 hidden lg:inline">

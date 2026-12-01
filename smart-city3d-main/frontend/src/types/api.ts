@@ -41,6 +41,8 @@ export type AlertSeverity = 'low' | 'medium' | 'high' | 'critical'
  * must render it as Unknown rather than substituting a number.
  */
 export interface Building {
+  area_is_estimated: boolean
+  floors_are_estimated: boolean
   id: number
   name: string
   address: string | null

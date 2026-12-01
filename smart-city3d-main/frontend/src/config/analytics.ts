@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The single analytics window used by every panel.
  *
  * WHY THIS EXISTS
@@ -29,6 +29,6 @@ export interface AnalyticsRange {
 }
 
 export const DASHBOARD_RANGE: AnalyticsRange = {
-  start_time: '2026-07-16T13:00:00',
-  end_time: '2026-08-15T13:00:00',
+  start_time: '2026-11-01T09:00:00',
+  end_time: '2026-12-01T09:00:00',
 }

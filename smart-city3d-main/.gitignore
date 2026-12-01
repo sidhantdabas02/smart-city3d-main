@@ -26,3 +26,30 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Database backups
+*.dump
+*.sql.gz
+*.zip
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# AI development tools
+.claude/
+
+# Environment files and secrets
+.env.*
+!.env.example
+
+
+# Temporary development backups
+*.bak
+*.bak.*
+*.backup
+*.tmp
+

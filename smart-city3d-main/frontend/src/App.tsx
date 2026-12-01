@@ -209,7 +209,7 @@ export default function App() {
               Faridabad · {buildings.data?.length ?? '—'} buildings
             </div>
             <div className="text-[10px] text-slate-400">
-              Real OpenStreetMap footprints, placed by latitude/longitude
+              OSM locations with original and estimated building dimensions
             </div>
           </div>
 
@@ -239,7 +239,7 @@ export default function App() {
                 style={{ backgroundColor: UNKNOWN_INTENSITY_COLOR }}
               />
               <span className="text-slate-300">
-                Unknown — no OSM footprint
+                Unknown - insufficient data
               </span>
             </div>
           </div>

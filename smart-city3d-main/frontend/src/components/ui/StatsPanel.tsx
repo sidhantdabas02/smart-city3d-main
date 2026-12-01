@@ -102,11 +102,11 @@ function SelectedBuildingDetails({ building }: { building: Building }) {
         </div>
         <div className="text-xs text-slate-500 mt-1">
           {building.floors != null
-            ? `${building.floors} floors`
+            ? `${building.floors} floors${building.floors_are_estimated === true ? " (estimated)" : building.floors_are_estimated === false ? " (OSM)" : " (source unverified)"}`
             : 'Floors unknown'}{' '}
           ·{' '}
           {building.area != null
-            ? `${formatNumber(building.area)} m² footprint`
+            ? `${formatNumber(building.area)} m² footprint${building.area_is_estimated === true ? " (estimated)" : building.area_is_estimated === false ? " (OSM)" : " (source unverified)"}`
             : 'Footprint unknown'}
         </div>
 
@@ -204,7 +204,7 @@ export default function StatsPanel({
             <StatCard
               label="Buildings"
               value={formatNumber(dashboard.buildings)}
-              unit="real OSM footprints"
+              unit="OSM building locations"
               color="#e2e8f0"
               icon="🏙️"
             />
